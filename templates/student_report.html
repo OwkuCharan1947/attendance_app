@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ student_name }} - Monthly Attendance</title>
+    <style>
+        table { border-collapse: collapse; width: 60%; margin: 20px auto; }
+        th, td { padding: 10px; text-align: center; border: 1px solid black; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Monthly Attendance - {{ student_name }}</h2>
+    <table>
+        <tr>
+            <th>Month</th>
+            <th>Present Days</th>
+            <th>Total Days</th>
+            <th>Percentage</th>
+        </tr>
+        {% for month, present, total, percentage in breakdown %}
+        <tr>
+            <td>{{ month }}</td>
+            <td>{{ present }}</td>
+            <td>{{ total }}</td>
+            <td>{{ percentage }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/report">← Back to Overall Report</a>
+</body>
+</html>

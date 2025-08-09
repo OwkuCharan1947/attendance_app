@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Report</title>
+    <style>
+        table { border-collapse: collapse; width: 90%; margin: 20px auto; }
+        th, td { padding: 10px; text-align: center; border: 1px solid black; }
+        .low { color: red; font-weight: bold; }
+        a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Attendance Report (Total Classes: {{ total_classes }})</h2>
+
+    <form method="POST" action="/set_total_classes" style="text-align:center; margin-bottom:20px;">
+        <label>Update Total Classes: </label>
+        <input type="number" name="total_classes" value="{{ total_classes }}" required>
+        <button type="submit">Update</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Present Days</th>
+            <th>Total Classes</th>
+            <th>Percentage</th>
+            <th>Status</th>
+            <th>Days to Reach 65%</th>
+            <th>Days to Reach 75%</th>
+        </tr>
+        {% for student_id, name, present, total, percentage, status, days65, days75 in report %}
+        <tr>
+            <td><a href="/student/{{ student_id }}">{{ name }}</a></td>
+            <td>{{ present }}</td>
+            <td>{{ total }}</td>
+            <td>{{ percentage }}%</td>
+            <td class="{% if status %}low{% endif %}">{{ status }}</td>
+            <td>{{ days65 }}</td>
+            <td>{{ days75 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">← Back to Mark Attendance</a>
+</body>
+</html>
